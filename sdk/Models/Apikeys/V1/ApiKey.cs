@@ -58,6 +58,8 @@ namespace Rixl.Sdk.Models.Apikeys.V1
 #else
         public List<string> PolicyIds { get; set; }
 #endif
+        /// <summary>When the previous secret stops working. Unset unless a staged rotation overlap is active.</summary>
+        public DateTimeOffset? PreviousSecretExpiresAt { get; set; }
         /// <summary>The project_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -82,6 +84,10 @@ namespace Rixl.Sdk.Models.Apikeys.V1
 #else
         public string Secret { get; set; }
 #endif
+        /// <summary>When the current secret was issued by a rotation. Unset if the key was never rotated.</summary>
+        public DateTimeOffset? SecretRotatedAt { get; set; }
+        /// <summary>Whether only the current secret is valid, or the previous secret is also valid until previous_secret_expires_at.</summary>
+        public global::Rixl.Sdk.Models.Apikeys.V1.SecretState? SecretState { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -108,9 +114,12 @@ namespace Rixl.Sdk.Models.Apikeys.V1
                 { "org_id", n => { OrgId = n.GetStringValue(); } },
                 { "permissions", n => { Permissions = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "policy_ids", n => { PolicyIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "previous_secret_expires_at", n => { PreviousSecretExpiresAt = n.GetDateTimeOffsetValue(); } },
                 { "project_id", n => { ProjectId = n.GetStringValue(); } },
                 { "project_name", n => { ProjectName = n.GetStringValue(); } },
                 { "secret", n => { Secret = n.GetStringValue(); } },
+                { "secret_rotated_at", n => { SecretRotatedAt = n.GetDateTimeOffsetValue(); } },
+                { "secret_state", n => { SecretState = n.GetEnumValue<global::Rixl.Sdk.Models.Apikeys.V1.SecretState>(); } },
             };
         }
         /// <summary>
@@ -128,9 +137,12 @@ namespace Rixl.Sdk.Models.Apikeys.V1
             writer.WriteStringValue("org_id", OrgId);
             writer.WriteCollectionOfPrimitiveValues<string>("permissions", Permissions);
             writer.WriteCollectionOfPrimitiveValues<string>("policy_ids", PolicyIds);
+            writer.WriteDateTimeOffsetValue("previous_secret_expires_at", PreviousSecretExpiresAt);
             writer.WriteStringValue("project_id", ProjectId);
             writer.WriteStringValue("project_name", ProjectName);
             writer.WriteStringValue("secret", Secret);
+            writer.WriteDateTimeOffsetValue("secret_rotated_at", SecretRotatedAt);
+            writer.WriteEnumValue<global::Rixl.Sdk.Models.Apikeys.V1.SecretState>("secret_state", SecretState);
         }
     }
 }

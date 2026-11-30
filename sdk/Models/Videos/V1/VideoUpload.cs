@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Rixl.Sdk.Models.Videos.V1
 {
+    /// <summary>
+    /// VideoUpload carries the upload URLs for a video and its poster. On renewal a URL is empty when that object has already been received.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class VideoUpload : IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.</summary>
         public DateTimeOffset? ExpiresAt { get; set; }

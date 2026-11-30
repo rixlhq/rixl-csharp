@@ -7,6 +7,7 @@ using Rixl.Sdk.Billing.V1.BandwidthUsage;
 using Rixl.Sdk.Billing.V1.Checkout;
 using Rixl.Sdk.Billing.V1.Config;
 using Rixl.Sdk.Billing.V1.ContactSales;
+using Rixl.Sdk.Billing.V1.Entitlements;
 using Rixl.Sdk.Billing.V1.Invoices;
 using Rixl.Sdk.Billing.V1.PaymentMethods;
 using Rixl.Sdk.Billing.V1.Plans;
@@ -50,6 +51,11 @@ namespace Rixl.Sdk.Billing.V1
         public global::Rixl.Sdk.Billing.V1.ContactSales.ContactSalesRequestBuilder ContactSales
         {
             get => new global::Rixl.Sdk.Billing.V1.ContactSales.ContactSalesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The entitlements property</summary>
+        public global::Rixl.Sdk.Billing.V1.Entitlements.EntitlementsRequestBuilder Entitlements
+        {
+            get => new global::Rixl.Sdk.Billing.V1.Entitlements.EntitlementsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The invoices property</summary>
         public global::Rixl.Sdk.Billing.V1.Invoices.InvoicesRequestBuilder Invoices

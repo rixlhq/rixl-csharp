@@ -3,8 +3,10 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Subtitles.Generate;
 using Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Subtitles.Item;
 using Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Subtitles.Language;
+using Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Subtitles.Translate;
 using Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Subtitles.Upload;
 using Rixl.Sdk.Models.Google.Protobuf;
 using Rixl.Sdk.Models;
@@ -21,10 +23,20 @@ namespace Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Subtitles
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SubtitlesRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The generate property</summary>
+        public global::Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Subtitles.Generate.GenerateRequestBuilder Generate
+        {
+            get => new global::Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Subtitles.Generate.GenerateRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The language property</summary>
         public global::Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Subtitles.Language.LanguageRequestBuilder Language
         {
             get => new global::Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Subtitles.Language.LanguageRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The translate property</summary>
+        public global::Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Subtitles.Translate.TranslateRequestBuilder Translate
+        {
+            get => new global::Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Subtitles.Translate.TranslateRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The upload property</summary>
         public global::Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Subtitles.Upload.UploadRequestBuilder Upload

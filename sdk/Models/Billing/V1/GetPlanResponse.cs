@@ -31,6 +31,14 @@ namespace Rixl.Sdk.Models.Billing.V1
 #else
         public string Description { get; set; }
 #endif
+        /// <summary>The entitlements property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Rixl.Sdk.Models.Billing.V1.PlanEntitlements? Entitlements { get; set; }
+#nullable restore
+#else
+        public global::Rixl.Sdk.Models.Billing.V1.PlanEntitlements Entitlements { get; set; }
+#endif
         /// <summary>A JSON object whose property values may be any JSON value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -116,6 +124,7 @@ namespace Rixl.Sdk.Models.Billing.V1
                 { "active", n => { Active = n.GetBoolValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
+                { "entitlements", n => { Entitlements = n.GetObjectValue<global::Rixl.Sdk.Models.Billing.V1.PlanEntitlements>(global::Rixl.Sdk.Models.Billing.V1.PlanEntitlements.CreateFromDiscriminatorValue); } },
                 { "features", n => { Features = n.GetObjectValue<global::Rixl.Sdk.Models.Google.Protobuf.Struct>(global::Rixl.Sdk.Models.Google.Protobuf.Struct.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "interval", n => { Interval = n.GetStringValue(); } },
@@ -139,6 +148,7 @@ namespace Rixl.Sdk.Models.Billing.V1
             writer.WriteBoolValue("active", Active);
             writer.WriteStringValue("currency", Currency);
             writer.WriteStringValue("description", Description);
+            writer.WriteObjectValue<global::Rixl.Sdk.Models.Billing.V1.PlanEntitlements>("entitlements", Entitlements);
             writer.WriteObjectValue<global::Rixl.Sdk.Models.Google.Protobuf.Struct>("features", Features);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("interval", Interval);

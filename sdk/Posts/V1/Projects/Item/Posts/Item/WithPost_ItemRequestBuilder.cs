@@ -6,6 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using Rixl.Sdk.Models.Google.Protobuf;
 using Rixl.Sdk.Models.Posts.V1;
 using Rixl.Sdk.Models;
+using Rixl.Sdk.Posts.V1.Projects.Item.Posts.Item.Upload;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -19,6 +20,11 @@ namespace Rixl.Sdk.Posts.V1.Projects.Item.Posts.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithPost_ItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The upload property</summary>
+        public global::Rixl.Sdk.Posts.V1.Projects.Item.Posts.Item.Upload.UploadRequestBuilder Upload
+        {
+            get => new global::Rixl.Sdk.Posts.V1.Projects.Item.Posts.Item.Upload.UploadRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Rixl.Sdk.Posts.V1.Projects.Item.Posts.Item.WithPost_ItemRequestBuilder"/> and sets the default values.
         /// </summary>

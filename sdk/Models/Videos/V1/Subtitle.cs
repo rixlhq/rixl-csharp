@@ -15,6 +15,8 @@ namespace Rixl.Sdk.Models.Videos.V1
     {
         /// <summary>The format property</summary>
         public global::Rixl.Sdk.Models.Common.V1.SubtitleFormat? Format { get; set; }
+        /// <summary>The has_word_timing property</summary>
+        public bool? HasWordTiming { get; set; }
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -22,6 +24,14 @@ namespace Rixl.Sdk.Models.Videos.V1
 #nullable restore
 #else
         public string Id { get; set; }
+#endif
+        /// <summary>The karaoke_vtt_path property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? KaraokeVttPath { get; set; }
+#nullable restore
+#else
+        public string KaraokeVttPath { get; set; }
 #endif
         /// <summary>The label property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -55,6 +65,14 @@ namespace Rixl.Sdk.Models.Videos.V1
 #else
         public string VttPath { get; set; }
 #endif
+        /// <summary>The words_path property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? WordsPath { get; set; }
+#nullable restore
+#else
+        public string WordsPath { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -74,11 +92,14 @@ namespace Rixl.Sdk.Models.Videos.V1
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "format", n => { Format = n.GetEnumValue<global::Rixl.Sdk.Models.Common.V1.SubtitleFormat>(); } },
+                { "has_word_timing", n => { HasWordTiming = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "karaoke_vtt_path", n => { KaraokeVttPath = n.GetStringValue(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
                 { "language_code", n => { LanguageCode = n.GetStringValue(); } },
                 { "video_id", n => { VideoId = n.GetStringValue(); } },
                 { "vtt_path", n => { VttPath = n.GetStringValue(); } },
+                { "words_path", n => { WordsPath = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -89,11 +110,14 @@ namespace Rixl.Sdk.Models.Videos.V1
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Rixl.Sdk.Models.Common.V1.SubtitleFormat>("format", Format);
+            writer.WriteBoolValue("has_word_timing", HasWordTiming);
             writer.WriteStringValue("id", Id);
+            writer.WriteStringValue("karaoke_vtt_path", KaraokeVttPath);
             writer.WriteStringValue("label", Label);
             writer.WriteStringValue("language_code", LanguageCode);
             writer.WriteStringValue("video_id", VideoId);
             writer.WriteStringValue("vtt_path", VttPath);
+            writer.WriteStringValue("words_path", WordsPath);
         }
     }
 }

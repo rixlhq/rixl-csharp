@@ -39,6 +39,8 @@ namespace Rixl.Sdk.Organizations.Item.ApiKeys.V1.Item
 #endif
         /// <summary>The replace_policies property</summary>
         public bool? ReplacePolicies { get; set; }
+        /// <summary>Stop accepting the previous secret now instead of at its overlap deadline. No-op when no overlap is active.</summary>
+        public bool? RetirePreviousSecret { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -61,6 +63,7 @@ namespace Rixl.Sdk.Organizations.Item.ApiKeys.V1.Item
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "policy_ids", n => { PolicyIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "replace_policies", n => { ReplacePolicies = n.GetBoolValue(); } },
+                { "retire_previous_secret", n => { RetirePreviousSecret = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -74,6 +77,7 @@ namespace Rixl.Sdk.Organizations.Item.ApiKeys.V1.Item
             writer.WriteStringValue("name", Name);
             writer.WriteCollectionOfPrimitiveValues<string>("policy_ids", PolicyIds);
             writer.WriteBoolValue("replace_policies", ReplacePolicies);
+            writer.WriteBoolValue("retire_previous_secret", RetirePreviousSecret);
         }
     }
 }
