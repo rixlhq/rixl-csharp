@@ -23,7 +23,7 @@ namespace Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithStart_time_secItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/media/v1/projects/{project_id}/videos/{video_id}/chapters/{start_time_sec}", pathParameters)
+        public WithStart_time_secItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/media/v1/projects/{project_id}/videos/{video_id}/chapters/{start_time_sec}{?expected_revision*}", pathParameters)
         {
         }
         /// <summary>
@@ -31,7 +31,7 @@ namespace Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithStart_time_secItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/media/v1/projects/{project_id}/videos/{video_id}/chapters/{start_time_sec}", rawUrl)
+        public WithStart_time_secItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/media/v1/projects/{project_id}/videos/{video_id}/chapters/{start_time_sec}{?expected_revision*}", rawUrl)
         {
         }
         /// <summary>
@@ -43,11 +43,11 @@ namespace Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters.Item
         /// <exception cref="global::Rixl.Sdk.Models.Error">When receiving a 4XX or 5XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Rixl.Sdk.Models.Videos.V1.VideoChapters?> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Rixl.Sdk.Models.Videos.V1.VideoChapters?> DeleteAsync(Action<RequestConfiguration<global::Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters.Item.WithStart_time_secItemRequestBuilder.WithStart_time_secItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Rixl.Sdk.Models.Videos.V1.VideoChapters> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Rixl.Sdk.Models.Videos.V1.VideoChapters> DeleteAsync(Action<RequestConfiguration<global::Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters.Item.WithStart_time_secItemRequestBuilder.WithStart_time_secItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
@@ -64,11 +64,11 @@ namespace Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters.Item.WithStart_time_secItemRequestBuilder.WithStart_time_secItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters.Item.WithStart_time_secItemRequestBuilder.WithStart_time_secItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
@@ -84,6 +84,23 @@ namespace Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters.Item
         public global::Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters.Item.WithStart_time_secItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters.Item.WithStart_time_secItemRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// DeleteVideoChapter
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithStart_time_secItemRequestBuilderDeleteQueryParameters 
+        {
+            /// <summary>Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("expected_revision")]
+            public string? ExpectedRevision { get; set; }
+#nullable restore
+#else
+            [QueryParameter("expected_revision")]
+            public string ExpectedRevision { get; set; }
+#endif
         }
     }
 }

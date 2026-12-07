@@ -36,7 +36,7 @@ namespace Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ChaptersRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/media/v1/projects/{project_id}/videos/{video_id}/chapters{?chapters%2Estart_time_sec*,chapters%2Etitle*}", pathParameters)
+        public ChaptersRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/media/v1/projects/{project_id}/videos/{video_id}/chapters{?chapters%2Estart_time_sec*,chapters%2Etitle*,expected_revision*}", pathParameters)
         {
         }
         /// <summary>
@@ -44,7 +44,7 @@ namespace Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ChaptersRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/media/v1/projects/{project_id}/videos/{video_id}/chapters{?chapters%2Estart_time_sec*,chapters%2Etitle*}", rawUrl)
+        public ChaptersRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/media/v1/projects/{project_id}/videos/{video_id}/chapters{?chapters%2Estart_time_sec*,chapters%2Etitle*,expected_revision*}", rawUrl)
         {
         }
         /// <summary>
@@ -209,6 +209,16 @@ namespace Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters
             [QueryParameter("chapters%2Etitle")]
             public string ChaptersTitle { get; set; }
             #pragma warning restore CS1591
+#endif
+            /// <summary>Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("expected_revision")]
+            public string? ExpectedRevision { get; set; }
+#nullable restore
+#else
+            [QueryParameter("expected_revision")]
+            public string ExpectedRevision { get; set; }
 #endif
         }
     }

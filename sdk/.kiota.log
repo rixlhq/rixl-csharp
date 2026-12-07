@@ -1,5 +1,8 @@
 Warning: KiotaBuilder OpenAPI warning: #/ - The schema google.protobuf.Value is a polymorphic type but does not define a discriminator. This will result in serialization errors.
+Warning: KiotaBuilder OpenAPI warning: #/paths/~1media~1v1~1projects~1{project_id}~1videos~1{video_id}~1chapters/put/requestBody/content/application~1json/schema/properties/expected_revision - The format int64 is not supported by Kiota for the type String and will be ignored.
+Warning: KiotaBuilder OpenAPI warning: #/paths/~1media~1v1~1projects~1{project_id}~1videos~1{video_id}~1chapters/delete/parameters/4/schema - The format int64 is not supported by Kiota for the type String and will be ignored.
 Warning: KiotaBuilder OpenAPI warning: #/paths/~1media~1v1~1projects~1{project_id}~1videos~1{video_id}~1chapters~1{start_time_sec}/delete/parameters/2/schema - The format int64 is not supported by Kiota for the type String and will be ignored.
+Warning: KiotaBuilder OpenAPI warning: #/paths/~1media~1v1~1projects~1{project_id}~1videos~1{video_id}~1chapters~1{start_time_sec}/delete/parameters/3/schema - The format int64 is not supported by Kiota for the type String and will be ignored.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/analytics.v1.CountryCount/properties/count - The format int64 is not supported by Kiota for the type String and will be ignored.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/analytics.v1.DashboardPoint/properties/views - The format int64 is not supported by Kiota for the type String and will be ignored.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/analytics.v1.DashboardPoint/properties/unique_users - The format int64 is not supported by Kiota for the type String and will be ignored.
@@ -73,8 +76,11 @@ Warning: KiotaBuilder OpenAPI warning: #/components/schemas/platformauth.v1.Toke
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/posts.v1.ListPostsResponse/properties/total - The format int64 is not supported by Kiota for the type String and will be ignored.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/support.v1.ListTicketsResponse/properties/total - The format int64 is not supported by Kiota for the type String and will be ignored.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/videos.v1.DeleteVideoChapterRequest/properties/start_time_sec - The format int64 is not supported by Kiota for the type String and will be ignored.
+Warning: KiotaBuilder OpenAPI warning: #/components/schemas/videos.v1.DeleteVideoChapterRequest/properties/expected_revision - The format int64 is not supported by Kiota for the type String and will be ignored.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/videos.v1.ListVideosResponse/properties/total - The format int64 is not supported by Kiota for the type String and will be ignored.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/videos.v1.TrackUploadItem/properties/size - The format int64 is not supported by Kiota for the type String and will be ignored.
+Warning: KiotaBuilder OpenAPI warning: #/components/schemas/videos.v1.UpdateVideoChaptersRequest/properties/expected_revision - The format int64 is not supported by Kiota for the type String and will be ignored.
+Warning: KiotaBuilder OpenAPI warning: #/components/schemas/videos.v1.VideoChapters/properties/revision - The format int64 is not supported by Kiota for the type String and will be ignored.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/webhooks.v1.ListEndpointAttemptsResponse/properties/total - The format int64 is not supported by Kiota for the type String and will be ignored.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/webhooks.v1.ListEndpointsResponse/properties/total - The format int64 is not supported by Kiota for the type String and will be ignored.
 Warning: KiotaBuilder OpenAPI warning: #/components/schemas/webhooks.v1.ListEventsResponse/properties/total - The format int64 is not supported by Kiota for the type String and will be ignored.

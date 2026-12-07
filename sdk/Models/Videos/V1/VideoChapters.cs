@@ -20,6 +20,14 @@ namespace Rixl.Sdk.Models.Videos.V1
 #else
         public List<global::Rixl.Sdk.Models.Videos.V1.Chapter> Chapters { get; set; }
 #endif
+        /// <summary>Revision of the chapter list. Send it back as expected_revision on the next edit to reject the edit if someone else changed the chapters first.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Revision { get; set; }
+#nullable restore
+#else
+        public string Revision { get; set; }
+#endif
         /// <summary>The video_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -47,6 +55,7 @@ namespace Rixl.Sdk.Models.Videos.V1
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "chapters", n => { Chapters = n.GetCollectionOfObjectValues<global::Rixl.Sdk.Models.Videos.V1.Chapter>(global::Rixl.Sdk.Models.Videos.V1.Chapter.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "revision", n => { Revision = n.GetStringValue(); } },
                 { "video_id", n => { VideoId = n.GetStringValue(); } },
             };
         }
@@ -58,6 +67,7 @@ namespace Rixl.Sdk.Models.Videos.V1
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Rixl.Sdk.Models.Videos.V1.Chapter>("chapters", Chapters);
+            writer.WriteStringValue("revision", Revision);
             writer.WriteStringValue("video_id", VideoId);
         }
     }

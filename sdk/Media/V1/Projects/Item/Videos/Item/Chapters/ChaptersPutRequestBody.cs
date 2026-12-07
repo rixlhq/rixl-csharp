@@ -21,6 +21,14 @@ namespace Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters
 #else
         public List<global::Rixl.Sdk.Models.Videos.V1.Chapter> Chapters { get; set; }
 #endif
+        /// <summary>Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ExpectedRevision { get; set; }
+#nullable restore
+#else
+        public string ExpectedRevision { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -40,6 +48,7 @@ namespace Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "chapters", n => { Chapters = n.GetCollectionOfObjectValues<global::Rixl.Sdk.Models.Videos.V1.Chapter>(global::Rixl.Sdk.Models.Videos.V1.Chapter.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "expected_revision", n => { ExpectedRevision = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -50,6 +59,7 @@ namespace Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Rixl.Sdk.Models.Videos.V1.Chapter>("chapters", Chapters);
+            writer.WriteStringValue("expected_revision", ExpectedRevision);
         }
     }
 }
