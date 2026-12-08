@@ -28,6 +28,8 @@ namespace Rixl.Sdk.Models.Support.V1
 #else
         public string Description { get; set; }
 #endif
+        /// <summary>The essential property</summary>
+        public bool? Essential { get; set; }
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -82,6 +84,7 @@ namespace Rixl.Sdk.Models.Support.V1
             {
                 { "category_id", n => { CategoryId = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
+                { "essential", n => { Essential = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "resolution_url", n => { ResolutionUrl = n.GetStringValue(); } },
@@ -98,6 +101,7 @@ namespace Rixl.Sdk.Models.Support.V1
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("category_id", CategoryId);
             writer.WriteStringValue("description", Description);
+            writer.WriteBoolValue("essential", Essential);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("resolution_url", ResolutionUrl);
