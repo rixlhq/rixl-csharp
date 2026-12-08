@@ -28,6 +28,14 @@ namespace Rixl.Sdk.Media.V1.Projects.Item.Images.Upload
 #else
         public string OrgId { get; set; }
 #endif
+        /// <summary>Exact byte size of the image. When set, the upload URL only accepts a body of this length. Images are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Size { get; set; }
+#nullable restore
+#else
+        public string Size { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -48,6 +56,7 @@ namespace Rixl.Sdk.Media.V1.Projects.Item.Images.Upload
             {
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "org_id", n => { OrgId = n.GetStringValue(); } },
+                { "size", n => { Size = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -59,6 +68,7 @@ namespace Rixl.Sdk.Media.V1.Projects.Item.Images.Upload
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("org_id", OrgId);
+            writer.WriteStringValue("size", Size);
         }
     }
 }

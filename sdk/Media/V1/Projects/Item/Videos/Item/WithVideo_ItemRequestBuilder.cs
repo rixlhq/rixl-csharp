@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.AudioTracks;
 using Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters;
+using Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Poster;
 using Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Subtitles;
 using Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Upload;
 using Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Visibility;
@@ -32,6 +33,11 @@ namespace Rixl.Sdk.Media.V1.Projects.Item.Videos.Item
         public global::Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters.ChaptersRequestBuilder Chapters
         {
             get => new global::Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Chapters.ChaptersRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The poster property</summary>
+        public global::Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Poster.PosterRequestBuilder Poster
+        {
+            get => new global::Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Poster.PosterRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The subtitles property</summary>
         public global::Rixl.Sdk.Media.V1.Projects.Item.Videos.Item.Subtitles.SubtitlesRequestBuilder Subtitles

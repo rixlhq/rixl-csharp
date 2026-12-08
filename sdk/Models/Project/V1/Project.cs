@@ -23,6 +23,14 @@ namespace Rixl.Sdk.Models.Project.V1
 #else
         public string CustomDomain { get; set; }
 #endif
+        /// <summary>Ownership and activation state of custom_domain; unset when no domain is configured.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Rixl.Sdk.Models.Project.V1.CustomDomainStatus? CustomDomainStatus { get; set; }
+#nullable restore
+#else
+        public global::Rixl.Sdk.Models.Project.V1.CustomDomainStatus CustomDomainStatus { get; set; }
+#endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -79,6 +87,7 @@ namespace Rixl.Sdk.Models.Project.V1
             {
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "custom_domain", n => { CustomDomain = n.GetStringValue(); } },
+                { "custom_domain_status", n => { CustomDomainStatus = n.GetObjectValue<global::Rixl.Sdk.Models.Project.V1.CustomDomainStatus>(global::Rixl.Sdk.Models.Project.V1.CustomDomainStatus.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "org_id", n => { OrgId = n.GetStringValue(); } },
@@ -96,6 +105,7 @@ namespace Rixl.Sdk.Models.Project.V1
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteStringValue("custom_domain", CustomDomain);
+            writer.WriteObjectValue<global::Rixl.Sdk.Models.Project.V1.CustomDomainStatus>("custom_domain_status", CustomDomainStatus);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("org_id", OrgId);

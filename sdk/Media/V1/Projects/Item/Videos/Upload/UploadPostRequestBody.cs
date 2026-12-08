@@ -29,6 +29,22 @@ namespace Rixl.Sdk.Media.V1.Projects.Item.Videos.Upload
 #else
         public string OrgId { get; set; }
 #endif
+        /// <summary>Exact byte size of the poster image. When set, the poster upload URL only accepts a body of this length. Posters are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PosterSize { get; set; }
+#nullable restore
+#else
+        public string PosterSize { get; set; }
+#endif
+        /// <summary>Exact byte size of the video. When set, the upload URL only accepts a body of this length. Videos are limited to 5,000,000,000 bytes; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Size { get; set; }
+#nullable restore
+#else
+        public string Size { get; set; }
+#endif
         /// <summary>The video_quality property</summary>
         public global::Rixl.Sdk.Models.Common.V1.VideoQuality? VideoQuality { get; set; }
         /// <summary>
@@ -51,6 +67,8 @@ namespace Rixl.Sdk.Media.V1.Projects.Item.Videos.Upload
             {
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "org_id", n => { OrgId = n.GetStringValue(); } },
+                { "poster_size", n => { PosterSize = n.GetStringValue(); } },
+                { "size", n => { Size = n.GetStringValue(); } },
                 { "video_quality", n => { VideoQuality = n.GetEnumValue<global::Rixl.Sdk.Models.Common.V1.VideoQuality>(); } },
             };
         }
@@ -63,6 +81,8 @@ namespace Rixl.Sdk.Media.V1.Projects.Item.Videos.Upload
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("org_id", OrgId);
+            writer.WriteStringValue("poster_size", PosterSize);
+            writer.WriteStringValue("size", Size);
             writer.WriteEnumValue<global::Rixl.Sdk.Models.Common.V1.VideoQuality>("video_quality", VideoQuality);
         }
     }

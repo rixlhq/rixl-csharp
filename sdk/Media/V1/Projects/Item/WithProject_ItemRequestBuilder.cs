@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Rixl.Sdk.Media.V1.Projects.Item.Images;
+using Rixl.Sdk.Media.V1.Projects.Item.Uploads;
 using Rixl.Sdk.Media.V1.Projects.Item.Videos;
 using System.Collections.Generic;
 using System.IO;
@@ -20,6 +21,11 @@ namespace Rixl.Sdk.Media.V1.Projects.Item
         public global::Rixl.Sdk.Media.V1.Projects.Item.Images.ImagesRequestBuilder Images
         {
             get => new global::Rixl.Sdk.Media.V1.Projects.Item.Images.ImagesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The uploads property</summary>
+        public global::Rixl.Sdk.Media.V1.Projects.Item.Uploads.UploadsRequestBuilder Uploads
+        {
+            get => new global::Rixl.Sdk.Media.V1.Projects.Item.Uploads.UploadsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The videos property</summary>
         public global::Rixl.Sdk.Media.V1.Projects.Item.Videos.VideosRequestBuilder Videos

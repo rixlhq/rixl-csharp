@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Rixl.Sdk.Models.Project.V1;
 using Rixl.Sdk.Models;
+using Rixl.Sdk.Organizations.Item.Projects.V1.Item.CustomDomain.Verify;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -18,6 +19,11 @@ namespace Rixl.Sdk.Organizations.Item.Projects.V1.Item.CustomDomain
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CustomDomainRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The verify property</summary>
+        public global::Rixl.Sdk.Organizations.Item.Projects.V1.Item.CustomDomain.Verify.VerifyRequestBuilder Verify
+        {
+            get => new global::Rixl.Sdk.Organizations.Item.Projects.V1.Item.CustomDomain.Verify.VerifyRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Rixl.Sdk.Organizations.Item.Projects.V1.Item.CustomDomain.CustomDomainRequestBuilder"/> and sets the default values.
         /// </summary>
