@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Rixl.Sdk.Organizations.Item.Activity;
 using Rixl.Sdk.Organizations.Item.ApiKeys;
 using Rixl.Sdk.Organizations.Item.Projects;
 using System.Collections.Generic;
@@ -16,6 +17,11 @@ namespace Rixl.Sdk.Organizations.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithOrg_ItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The activity property</summary>
+        public global::Rixl.Sdk.Organizations.Item.Activity.ActivityRequestBuilder Activity
+        {
+            get => new global::Rixl.Sdk.Organizations.Item.Activity.ActivityRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The apiKeys property</summary>
         public global::Rixl.Sdk.Organizations.Item.ApiKeys.ApiKeysRequestBuilder ApiKeys
         {
