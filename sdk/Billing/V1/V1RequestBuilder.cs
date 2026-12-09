@@ -15,6 +15,7 @@ using Rixl.Sdk.Billing.V1.SetupIntent;
 using Rixl.Sdk.Billing.V1.StorageUsage;
 using Rixl.Sdk.Billing.V1.Subscription;
 using Rixl.Sdk.Billing.V1.Tax;
+using Rixl.Sdk.Billing.V1.UsageStatus;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -91,6 +92,11 @@ namespace Rixl.Sdk.Billing.V1
         public global::Rixl.Sdk.Billing.V1.Tax.TaxRequestBuilder Tax
         {
             get => new global::Rixl.Sdk.Billing.V1.Tax.TaxRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The usageStatus property</summary>
+        public global::Rixl.Sdk.Billing.V1.UsageStatus.UsageStatusRequestBuilder UsageStatus
+        {
+            get => new global::Rixl.Sdk.Billing.V1.UsageStatus.UsageStatusRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Rixl.Sdk.Billing.V1.V1RequestBuilder"/> and sets the default values.
