@@ -36,7 +36,7 @@ namespace Rixl.Sdk.Analytics.V1.Events
         {
         }
         /// <summary>
-        /// TrackEvents
+        /// The batch is all-or-nothing from the caller&apos;s point of view:   - OK: every event in the batch is persisted.   - INVALID_ARGUMENT: the batch was rejected before anything was written.     Fix the payload; retrying it unchanged fails again.   - UNAVAILABLE (with google.rpc.RetryInfo) or DEADLINE_EXCEEDED: some or all     events may not be persisted. Retry the same batch after the advised delay. Retries are safe when every event carries a stable event_id and the retry resends the same set of events: events already persisted by an earlier attempt are deduplicated instead of counted again. Events without an event_id get a server-generated identity and are counted again on retry.
         /// </summary>
         /// <returns>A <see cref="global::Rixl.Sdk.Models.Google.Protobuf.Empty"/></returns>
         /// <param name="body">The request body</param>
@@ -61,7 +61,7 @@ namespace Rixl.Sdk.Analytics.V1.Events
             return await RequestAdapter.SendAsync<global::Rixl.Sdk.Models.Google.Protobuf.Empty>(requestInfo, global::Rixl.Sdk.Models.Google.Protobuf.Empty.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// TrackEvents
+        /// The batch is all-or-nothing from the caller&apos;s point of view:   - OK: every event in the batch is persisted.   - INVALID_ARGUMENT: the batch was rejected before anything was written.     Fix the payload; retrying it unchanged fails again.   - UNAVAILABLE (with google.rpc.RetryInfo) or DEADLINE_EXCEEDED: some or all     events may not be persisted. Retry the same batch after the advised delay. Retries are safe when every event carries a stable event_id and the retry resends the same set of events: events already persisted by an earlier attempt are deduplicated instead of counted again. Events without an event_id get a server-generated identity and are counted again on retry.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

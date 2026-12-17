@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "6C553834E5AB3942EFBAF922912D1226F46BCD2566DC44FE2C9F6E38578F51984B7A29AF59B09AA56441722FDDAB79A495680C516F7EE849E14EF70ED22A54AB",
+  "descriptionHash": "7A12BE53499745814D15003B997B65BD077D57764FF52EF26F8147459AE682722666B5200913E1B1FD2E600BE3590EB0B43AB59DF5A5F23C61DFE24435B90D09",
   "descriptionLocation": "https://raw.githubusercontent.com/rixlhq/openapi/refs/heads/main/openapi.yaml",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "RixlClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Rixl.Sdk",

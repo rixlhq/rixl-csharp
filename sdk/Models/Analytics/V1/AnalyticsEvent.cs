@@ -37,6 +37,14 @@ namespace Rixl.Sdk.Models.Analytics.V1
 #else
         public global::Rixl.Sdk.Models.Analytics.V1.ErrorEvent Error { get; set; }
 #endif
+        /// <summary>Client-generated UUID that identifies this event across retries. Generate it once when the event is created and reuse it on every attempt. Must be unique within a batch.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EventId { get; set; }
+#nullable restore
+#else
+        public string EventId { get; set; }
+#endif
         /// <summary>The interaction property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -76,6 +84,7 @@ namespace Rixl.Sdk.Models.Analytics.V1
                 { "content_view", n => { ContentView = n.GetObjectValue<global::Rixl.Sdk.Models.Analytics.V1.ContentViewEvent>(global::Rixl.Sdk.Models.Analytics.V1.ContentViewEvent.CreateFromDiscriminatorValue); } },
                 { "engagement", n => { Engagement = n.GetObjectValue<global::Rixl.Sdk.Models.Analytics.V1.EngagementEvent>(global::Rixl.Sdk.Models.Analytics.V1.EngagementEvent.CreateFromDiscriminatorValue); } },
                 { "error", n => { Error = n.GetObjectValue<global::Rixl.Sdk.Models.Analytics.V1.ErrorEvent>(global::Rixl.Sdk.Models.Analytics.V1.ErrorEvent.CreateFromDiscriminatorValue); } },
+                { "event_id", n => { EventId = n.GetStringValue(); } },
                 { "interaction", n => { Interaction = n.GetObjectValue<global::Rixl.Sdk.Models.Analytics.V1.InteractionEvent>(global::Rixl.Sdk.Models.Analytics.V1.InteractionEvent.CreateFromDiscriminatorValue); } },
                 { "session_start", n => { SessionStart = n.GetObjectValue<global::Rixl.Sdk.Models.Analytics.V1.SessionStartEvent>(global::Rixl.Sdk.Models.Analytics.V1.SessionStartEvent.CreateFromDiscriminatorValue); } },
                 { "timestamp", n => { Timestamp = n.GetDateTimeOffsetValue(); } },
@@ -91,6 +100,7 @@ namespace Rixl.Sdk.Models.Analytics.V1
             writer.WriteObjectValue<global::Rixl.Sdk.Models.Analytics.V1.ContentViewEvent>("content_view", ContentView);
             writer.WriteObjectValue<global::Rixl.Sdk.Models.Analytics.V1.EngagementEvent>("engagement", Engagement);
             writer.WriteObjectValue<global::Rixl.Sdk.Models.Analytics.V1.ErrorEvent>("error", Error);
+            writer.WriteStringValue("event_id", EventId);
             writer.WriteObjectValue<global::Rixl.Sdk.Models.Analytics.V1.InteractionEvent>("interaction", Interaction);
             writer.WriteObjectValue<global::Rixl.Sdk.Models.Analytics.V1.SessionStartEvent>("session_start", SessionStart);
             writer.WriteDateTimeOffsetValue("timestamp", Timestamp);
