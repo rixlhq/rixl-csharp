@@ -44,6 +44,8 @@ namespace Rixl.Sdk.Models.Videos.V1
 #else
         public string LanguageCode { get; set; }
 #endif
+        /// <summary>The video&apos;s own audio, which cannot be deleted.</summary>
+        public bool? Original { get; set; }
         /// <summary>The video_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -74,6 +76,7 @@ namespace Rixl.Sdk.Models.Videos.V1
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
                 { "language_code", n => { LanguageCode = n.GetStringValue(); } },
+                { "original", n => { Original = n.GetBoolValue(); } },
                 { "video_id", n => { VideoId = n.GetStringValue(); } },
             };
         }
@@ -88,6 +91,7 @@ namespace Rixl.Sdk.Models.Videos.V1
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("label", Label);
             writer.WriteStringValue("language_code", LanguageCode);
+            writer.WriteBoolValue("original", Original);
             writer.WriteStringValue("video_id", VideoId);
         }
     }
