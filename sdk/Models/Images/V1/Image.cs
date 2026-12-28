@@ -15,6 +15,14 @@ namespace Rixl.Sdk.Models.Images.V1
     {
         /// <summary>The attached_to_video property</summary>
         public bool? AttachedToVideo { get; set; }
+        /// <summary>Responsive candidates, empty until the image is ready.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Rixl.Sdk.Models.Images.V1.ImageDelivery? Delivery { get; set; }
+#nullable restore
+#else
+        public global::Rixl.Sdk.Models.Images.V1.ImageDelivery Delivery { get; set; }
+#endif
         /// <summary>The file property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -64,6 +72,7 @@ namespace Rixl.Sdk.Models.Images.V1
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "attached_to_video", n => { AttachedToVideo = n.GetBoolValue(); } },
+                { "delivery", n => { Delivery = n.GetObjectValue<global::Rixl.Sdk.Models.Images.V1.ImageDelivery>(global::Rixl.Sdk.Models.Images.V1.ImageDelivery.CreateFromDiscriminatorValue); } },
                 { "file", n => { File = n.GetObjectValue<global::Rixl.Sdk.Models.Common.V1.FileObject>(global::Rixl.Sdk.Models.Common.V1.FileObject.CreateFromDiscriminatorValue); } },
                 { "height", n => { Height = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -80,6 +89,7 @@ namespace Rixl.Sdk.Models.Images.V1
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("attached_to_video", AttachedToVideo);
+            writer.WriteObjectValue<global::Rixl.Sdk.Models.Images.V1.ImageDelivery>("delivery", Delivery);
             writer.WriteObjectValue<global::Rixl.Sdk.Models.Common.V1.FileObject>("file", File);
             writer.WriteIntValue("height", Height);
             writer.WriteStringValue("id", Id);
