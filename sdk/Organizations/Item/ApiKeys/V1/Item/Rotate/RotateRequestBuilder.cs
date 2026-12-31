@@ -38,7 +38,7 @@ namespace Rixl.Sdk.Organizations.Item.ApiKeys.V1.Item.Rotate
         /// RotateApiKey
         /// </summary>
         /// <returns>A <see cref="global::Rixl.Sdk.Models.Apikeys.V1.RotateApiKeyResponse"/></returns>
-        /// <param name="body">An empty body replaces the secret immediately and every earlier secret stops working. overlap_seconds stages the rotation instead: the current secret keeps working until the deadline, and staging again while an overlap is active fails. replace_pending reissues the new secret during an active overlap without moving or extending the previous secret&apos;s deadline.rotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive</param>
+        /// <param name="body">An empty body replaces the secret immediately and every earlier secret stops working. overlap_seconds stages the rotation instead: the current secret keeps working until the deadline, and staging again while an overlap is active fails. replace_pending reissues the new secret during an active overlap without moving or extending the previous secret&apos;s deadline.overlap_seconds and replace_pending are mutually exclusive</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Rixl.Sdk.Models.Error">When receiving a 4XX or 5XX status code</exception>
@@ -63,7 +63,7 @@ namespace Rixl.Sdk.Organizations.Item.ApiKeys.V1.Item.Rotate
         /// RotateApiKey
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">An empty body replaces the secret immediately and every earlier secret stops working. overlap_seconds stages the rotation instead: the current secret keeps working until the deadline, and staging again while an overlap is active fails. replace_pending reissues the new secret during an active overlap without moving or extending the previous secret&apos;s deadline.rotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive</param>
+        /// <param name="body">An empty body replaces the secret immediately and every earlier secret stops working. overlap_seconds stages the rotation instead: the current secret keeps working until the deadline, and staging again while an overlap is active fails. replace_pending reissues the new secret during an active overlap without moving or extending the previous secret&apos;s deadline.overlap_seconds and replace_pending are mutually exclusive</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
