@@ -68,6 +68,18 @@ namespace Rixl.Sdk.Models.Videos.V1
 #else
         public string Id { get; set; }
 #endif
+        /// <summary>width, height and codec describe the uploaded file; the output fields describe the best processed quality, set once it is ready.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? OutputCodec { get; set; }
+#nullable restore
+#else
+        public string OutputCodec { get; set; }
+#endif
+        /// <summary>The output_height property</summary>
+        public int? OutputHeight { get; set; }
+        /// <summary>The output_width property</summary>
+        public int? OutputWidth { get; set; }
         /// <summary>The poster property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -107,6 +119,9 @@ namespace Rixl.Sdk.Models.Videos.V1
                 { "hdr", n => { Hdr = n.GetBoolValue(); } },
                 { "height", n => { Height = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "output_codec", n => { OutputCodec = n.GetStringValue(); } },
+                { "output_height", n => { OutputHeight = n.GetIntValue(); } },
+                { "output_width", n => { OutputWidth = n.GetIntValue(); } },
                 { "poster", n => { Poster = n.GetObjectValue<global::Rixl.Sdk.Models.Images.V1.Image>(global::Rixl.Sdk.Models.Images.V1.Image.CreateFromDiscriminatorValue); } },
                 { "visibility", n => { Visibility = n.GetEnumValue<global::Rixl.Sdk.Models.Common.V1.Visibility>(); } },
                 { "width", n => { Width = n.GetIntValue(); } },
@@ -128,6 +143,9 @@ namespace Rixl.Sdk.Models.Videos.V1
             writer.WriteBoolValue("hdr", Hdr);
             writer.WriteIntValue("height", Height);
             writer.WriteStringValue("id", Id);
+            writer.WriteStringValue("output_codec", OutputCodec);
+            writer.WriteIntValue("output_height", OutputHeight);
+            writer.WriteIntValue("output_width", OutputWidth);
             writer.WriteObjectValue<global::Rixl.Sdk.Models.Images.V1.Image>("poster", Poster);
             writer.WriteEnumValue<global::Rixl.Sdk.Models.Common.V1.Visibility>("visibility", Visibility);
             writer.WriteIntValue("width", Width);
